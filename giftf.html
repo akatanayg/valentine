@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Story 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fef8f4;
+            overflow-x: hidden;
+            color: #2d2d2d;
+        }
+
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        /* Apology Section */
+        .apology-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .apology-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        /* Floating Particles */
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float-particle 15s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { 
+                transform: translateY(0) translateX(0) rotate(0deg); 
+            }
+            25% { 
+                transform: translateY(-20px) translateX(10px) rotate(90deg); 
+            }
+            50% { 
+                transform: translateY(-40px) translateX(-10px) rotate(180deg); 
+            }
+            75% { 
+                transform: translateY(-20px) translateX(5px) rotate(270deg); 
+            }
+        }
+
+        .apology-content {
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sad-emoji {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: sway 3s ease-in-out infinite;
+            display: inline-block;
+            position: relative;
+        }
+
+        /* Teardrop Animation */
+        .sad-emoji::after {
+            content: '💧';
+            position: absolute;
+            font-size: 0.3em;
+            bottom: -20px;
+            left: 55%;
+            animation: tear-fall 2s ease-in infinite;
+        }
+
+        @keyframes tear-fall {
+            0% { 
+                transform: translateY(0); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(30px); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .apology-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            color: white;
+            margin-bottom: 30px;
+            font-weight: 900;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            letter-spacing: -2px;
+        }
+
+        .apology-text {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .apology-text p {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5em;
+            color: #333;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: #764ba2;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        /* Handwritten Note */
+        .handwritten-note {
+            background: #fff9e6;
+            padding: 30px;
+            border-left: 4px solid #ff1493;
+            margin: 30px 0;
+            font-family: 'Crimson Pro', serif;
+            font-style: italic;
+            font-size: 1.3em;
+            color: #555;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .handwritten-note p {
+            margin: 0;
+            font-size: 1em;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.3em;
+            font-family: 'DM Sans', sans-serif;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        #continueBtn {
+            background: #ff1493;
+            color: white;
+        }
+
+        #continueBtn:hover {
+            background: #ff0080;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255,20,147,0.4);
+        }
+
+        #notYetBtn {
+            background: white;
+            color: #666;
+        }
+
+        #notYetBtn:hover {
+            background: #f5f5f5;
+            transform: translateY(-3px);
+        }
+
+        .subtitle {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.95);
+            font-style: italic;
+            margin-top: 20px;
+        }
+
+        /* Album Section */
+        .album-section {
+            background: #fef8f4;
+            display: none;
+        }
+
+        .album-section.active {
+            display: flex;
+        }
+
+        .album-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .album-header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .album-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5em;
+            color: #2d2d2d;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: -3px;
+            line-height: 1.1;
+        }
+
+        .album-header p {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .memory-card:nth-child(1) { animation-delay: 0.1s; }
+        .memory-card:nth-child(2) { animation-delay: 0.2s; }
+        .memory-card:nth-child(3) { animation-delay: 0.3s; }
+        .memory-card:nth-child(4) { animation-delay: 0.4s; }
+        .memory-card:nth-child(5) { animation-delay: 0.5s; }
+        .memory-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .memory-image {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #ffeaf3 0%, #ffe8f7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-image::before {
+            content: '';
+            position: absolute;
+            font-size: 0.3em;
+            font-family: 'DM Sans', sans-serif;
+            color: #d4a5c4;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Different gradient colors for each card */
+        .memory-card:nth-child(1) .memory-image { background: linear-gradient(135deg, #ffeaf3 0%, #ffe8f7 100%); }
+        .memory-card:nth-child(2) .memory-image { background: linear-gradient(135deg, #fff4e6 0%, #ffe9d5 100%); }
+        .memory-card:nth-child(3) .memory-image { background: linear-gradient(135deg, #e6f7ff 0%, #d5efff 100%); }
+        .memory-card:nth-child(4) .memory-image { background: linear-gradient(135deg, #f0e6ff 0%, #e8d5ff 100%); }
+        .memory-card:nth-child(5) .memory-image { background: linear-gradient(135deg, #fff0e6 0%, #ffe6d5 100%); }
+        .memory-card:nth-child(6) .memory-image { background: linear-gradient(135deg, #e6ffe6 0%, #d5ffd5 100%); }
+
+        .memory-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .memory-text {
+            padding: 35px 30px;
+        }
+
+        .memory-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #2d2d2d;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .memory-text p {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .promise-section {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            padding: 80px 50px;
+            border-radius: 30px;
+            text-align: center;
+            color: white;
+            margin-bottom: 80px;
+            animation: fadeInUp 1s ease 0.8s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promise-section::before {
+            content: '💕';
+            position: absolute;
+            font-size: 20em;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .promise-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promise-section p {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.6em;
+            line-height: 1.9;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-button {
+            margin-top: 50px;
+            padding: 25px 60px;
+            font-size: 1.5em;
+            background: white;
+            color: #764ba2;
+            border: none;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        /* Celebration */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .celebration.active {
+            display: flex;
+        }
+
+        .celebration h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5em;
+            color: #ff1493;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease infinite alternate;
+            font-weight: 900;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        .celebration p {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2em;
+            color: #666;
+            margin: 15px 0;
+            max-width: 700px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float-heart 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-heart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .apology-content h1 {
+                font-size: 2.5em;
+            }
+
+            .apology-text {
+                padding: 35px 25px;
+            }
+
+            .apology-text p {
+                font-size: 1.2em;
+            }
+
+            .handwritten-note {
+                padding: 20px;
+                font-size: 1.1em;
+            }
+
+            button {
+                padding: 15px 35px;
+                font-size: 1.1em;
+            }
+
+            .album-header h2 {
+                font-size: 2.5em;
+            }
+
+            .album-header p {
+                font-size: 1.2em;
+            }
+
+            .memory-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .memory-image {
+                height: 280px;
+            }
+
+            .promise-section h3 {
+                font-size: 2.2em;
+            }
+
+            .promise-section p {
+                font-size: 1.2em;
+            }
+
+            .celebration h2 {
+                font-size: 2.8em;
+            }
+
+            .celebration p {
+                font-size: 1.4em;
+                padding: 0 20px;
+            }
+
+            .particle {
+                font-size: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .sad-emoji {
+                font-size: 70px;
+            }
+
+            .apology-content h1 {
+                font-size: 2em;
+            }
+
+            .apology-text p {
+                font-size: 1.1em;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .memory-text h3 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Apology Section -->
+    <div class="page-container apology-section" id="apologySection">
+        <!-- Floating Particles -->
+        <div class="floating-particles" id="particlesContainer"></div>
+        
+        <div class="apology-content">
+            <div class="sad-emoji">😔</div>
+            
+            <h1>I'm Sorry...</h1>
+            
+            <div class="apology-text">
+                <p>I sincerely apologize for my mistakes. I was wrong, and <span class="highlight">I should have respected you</span> the way you deserve to be respected.</p>
+                
+                <p><span class="highlight">You are the love of my life</span> - my inspiration, my idol, and the person who means everything to me.</p>
+                
+                <p>The last thing I ever want to do is hurt you. You deserve all the love, care, and respect in the world, and I promise to be better. </p>
+                <p>For you to know, I have always seen you as a strong, independent, smart, beautiful and the most hardworking person. My love for you has risen when I saw you working hard for OnePlus, I can see that time the dedication, the hardwork and the resilience you have to achieve anything in this whole world. I saw both tears and happiness on your face about your work, but i never saw anything that changes your determination. That thing makes me fall in love with you again and again. You were, are and will be my idol forever. I am sorry Khushu for breaking your heart and never loving you as much as I should. Mujhe galti ho gayi Khushu, please mujhe maaf kar dena.</p>
+                
+                <div class="handwritten-note">
+                    <p>P.S. - I know words aren't enough, but I'm ready to prove it with my actions. You deserve the world, Khushu. 🌍💕</p>
+                </div>
+                
+                <p><span class="highlight">I love you a lot, lot, lot</span> ❤️❤️❤️</p>
+            </div>
+            
+            <div class="button-container">
+                <button id="continueBtn">See Our Beautiful Moments 💕</button>
+                <button id="notYetBtn">Not Yet...</button>
+            </div>
+            
+            <p class="subtitle">Please give me a chance to show you how much you mean to me 🙏</p>
+        </div>
+    </div>
+
+    <!-- Album Section -->
+    <div class="page-container album-section" id="albumSection">
+        <div class="album-content">
+            <div class="album-header">
+                <h2>Our Beautiful Story Together 💕</h2>
+                <p>Every moment with you is a treasure I'll cherish forever</p>
+            </div>
+
+            <div class="memory-grid">
+                <div class="memory-card">
+                    <div class="memory-image">
+                         <img src="date.jpeg" alt="Memory">
+                        
+                    </div>
+                    <div class="memory-text">
+                        <h3>Our One of the Dates 💫</h3>
+                        <p>The day I realized you were the one. Every laugh, every smile - I knew you were special.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="adven.jpeg" alt="Memory">
+                    </div>
+                    <div class="memory-text">
+                        <h3>Adventures Together 🌟</h3>
+                        <p>From spontaneous trips to quiet evenings, every adventure with you feels like home.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="smile.JPG" alt="Memory">
+                    </div>
+                    <div class="memory-text">
+                        <h3>Your Beautiful Smile ✨</h3>
+                        <p>The smile that makes my whole world brighter. You light up every room you enter.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="silly.JPG" alt="Memory">
+                    </div>
+                    <div class="memory-text">
+                        <h3>Silly Moments 😊</h3>
+                        <p>The laughter, the inside jokes, the silly faces - these are the moments I treasure most.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="celeb.JPG" alt="Memory">
+                    </div>
+                    <div class="memory-text">
+                        <h3>Celebrations 🎉</h3>
+                        <p>Every milestone we've celebrated together has been unforgettable because of you.</p>
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-image">
+                        <img src="us.jpeg" alt="Memory">
+                    </div>
+                    <div class="memory-text">
+                        <h3>Just Us 💞</h3>
+                        <p>The quiet moments, the deep conversations - you make ordinary days extraordinary.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="promise-section">
+                <h3>My Promise to You 💝</h3>
+                <p>I promise to cherish these memories and create countless more beautiful moments with you.</p>
+                <p>I promise to always respect you, honor you, and love you with all my heart.</p>
+                <p>You're not just my girlfriend - you're my best friend, my inspiration, my everything.</p>
+                <p><strong>I love you more than words can express.</strong></p>
+                <button class="final-button" id="forgiveBtn">I Forgive You 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration -->
+    <div class="celebration" id="celebration">
+        <h2>THANK YOU! 🎉</h2>
+        <p>💕 You've Made Me the Happiest Person! 💕</p>
+        <p>I promise to never let you down again.</p>
+        <p>You mean the absolute world to me! ✨</p>
+        <p style="font-size: 3em; margin-top: 30px;">💖🙏💖</p>
+    </div>
+
+    <div class="hearts" id="hearts"></div>
+
+    <script>
+        const continueBtn = document.getElementById('continueBtn');
+        const notYetBtn = document.getElementById('notYetBtn');
+        const forgiveBtn = document.getElementById('forgiveBtn');
+        const apologySection = document.getElementById('apologySection');
+        const albumSection = document.getElementById('albumSection');
+        const celebration = document.getElementById('celebration');
+        const heartsContainer = document.getElementById('hearts');
+        const particlesContainer = document.getElementById('particlesContainer');
+
+        let continueBtnSize = 1;
+        let notYetBtnSize = 1;
+
+        // Create floating particles
+        function createParticles() {
+            const particles = ['💕', '💖', '💗', '💓', '💞', '✨', '🌟', '💫', '🌸', '🌹'];
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize particles on load
+        createParticles();
+
+        // "Not Yet" button interaction
+        notYetBtn.addEventListener('click', () => {
+            notYetBtnSize = Math.max(0.6, notYetBtnSize - 0.15);
+            notYetBtn.style.transform = `scale(${notYetBtnSize})`;
+            
+            continueBtnSize += 0.2;
+            continueBtn.style.transform = `scale(${continueBtnSize})`;
+            
+            // Shake the sad emoji
+            document.querySelector('.sad-emoji').style.animation = 'sway 0.5s ease-in-out 3';
+        });
+
+        // Continue to album
+        continueBtn.addEventListener('click', () => {
+            apologySection.style.display = 'none';
+            albumSection.classList.add('active');
+            window.scrollTo(0, 0);
+        });
+
+        // Forgive button - show celebration
+        forgiveBtn.addEventListener('click', () => {
+            celebration.classList.add('active');
+            createHearts();
+            
+            setTimeout(() => {
+                document.querySelector('.celebration h2').style.animation = 'bounce 0.3s ease infinite alternate';
+            }, 500);
+        });
+
+        // Create floating hearts
+        function createHearts() {
+            const emojis = ['❤️', '💕', '💖', '💗', '💝', '💘', '💓', '💞', '🙏', '✨', '🌟', '💫'];
+            
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heart.style.fontSize = (Math.random() * 25 + 25) + 'px';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 60);
+            }
+        }
+    </script>
+</body>
+</html>
